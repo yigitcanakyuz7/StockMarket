@@ -1,0 +1,7 @@
+streamlit>=1.38
+yfinance>=0.2.40
+pandas-ta-classic>=0.6.0
+plotly>=5.22
+pandas>=2.0
+numpy>=1.26
+anthropic>=0.40
