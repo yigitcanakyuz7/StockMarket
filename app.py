@@ -15,6 +15,7 @@ from indicators import (
     fetch_analyst_data, AL, SAT, NOTR,
 )
 from ai_advisor import build_context, ask_ai
+from external_sources import fetch_finnhub_recommendations, build_quick_links
 
 st.set_page_config(page_title="Teknik Analiz Paneli", page_icon="📊", layout="wide")
 
@@ -329,6 +330,38 @@ if go_btn or "df" in st.session_state:
                 "Kaynak: Yahoo Finance (uluslararası aracı kurum/analist verileri). "
                 "Analist hedef fiyatları da tahmindir, garanti değildir."
             )
+
+        # ---------------- FINNHUB (İKİNCİ, BAĞIMSIZ GLOBAL KAYNAK) ----------------
+        st.divider()
+        st.markdown("**🔬 Finnhub — İkinci Kaynak (çapraz kontrol, opsiyonel)**")
+        st.caption(
+            "Yahoo'dan bağımsız, ikinci bir analist tavsiye trendi kaynağı. Esas olarak "
+            "global hisselerde veri döner; BIST hisselerinde genelde bulunmaz. "
+            "Ücretsiz anahtar: finnhub.io → Get free API key."
+        )
+        finnhub_key = st.text_input("Finnhub API anahtarı (opsiyonel)", type="password",
+                                     key="finnhub_key_input")
+        if st.button("🔍 Finnhub'da Kontrol Et"):
+            fh = fetch_finnhub_recommendations(finnhub_key, resolved.replace(".IS", ""))
+            if fh["veri_var_mi"]:
+                st.dataframe(pd.DataFrame(fh["trend_tablosu"]), use_container_width=True, hide_index=True)
+            else:
+                st.info(f"ℹ️ {fh['hata']}")
+
+        # ---------------- HIZLI ERİŞİM LİNKLERİ ----------------
+        st.divider()
+        st.markdown("**🔗 Hızlı Erişim — Diğer Kaynaklarda Kontrol Et**")
+        st.caption(
+            "Bu linkler veri çekmez, sadece ilgili sitenin bu hisseye ait sayfasını yeni "
+            "sekmede açar — birden fazla kaynağı tek tıkla kendin karşılaştırabilirsin."
+        )
+        quick_market = "bist" if resolved.upper().endswith(".IS") else "global"
+        base_ticker = resolved.replace(".IS", "").replace(".is", "")
+        links = build_quick_links(base_ticker, quick_market)
+        link_cols = st.columns(len(links))
+        for col, link in zip(link_cols, links):
+            with col:
+                st.link_button(link["etiket"], link["url"], use_container_width=True)
 
     # ======================================================================
     # SEKME 3 — AI'YA SOR

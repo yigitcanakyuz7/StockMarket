@@ -53,6 +53,22 @@ Yahoo Finance üzerinden o hisseyi kapsayan uluslararası analistlerin:
 aracı kurumlar genelde Türk hisselerini kapsam dışında tutar. Bu durumda
 sekme "veri bulunamadı" bilgisini gösterir; bu bir hata değildir.
 
+**Ek: Finnhub (ikinci kaynak) + Hızlı Erişim Linkleri**
+- **Finnhub:** Yahoo'dan bağımsız, ücretsiz ikinci bir global analist
+  tavsiye trendi kaynağı. finnhub.io'dan ücretsiz bir API anahtarı
+  alıp panelde girerek kullanabilirsiniz. Esas olarak global hisselerde
+  veri döner.
+- **Hızlı Erişim Linkleri:** Fintables, TradingView, Yahoo Finance,
+  TipRanks, StockAnalysis gibi sitelerin **o anki hisseye özel**
+  sayfalarını tek tıkla yeni sekmede açan bağlantılar. Bu linkler veri
+  çekmez — sadece doğru sayfaya yönlendirir; karşılaştırmayı siz
+  yaparsınız.
+- **Neden "tüm siteleri otomatik çekmiyoruz":** Çoğu analist platformu
+  (Bloomberg, TipRanks, Fintables vb.) kapalı/ücretli API kullanır ya
+  da hiç API sunmaz. Bunları kazımak (scraping) hem kırılgan hem de
+  çoğu sitenin kullanım şartlarına aykırı olur — bu yüzden bunun
+  yerine gerçek bir API (Finnhub) + yönlendirme linkleri tercih edildi.
+
 ### 🤖 AI'ya Sor
 Panelde zaten hesaplanmış olan tüm veriyi (göstergeler, seviyeler,
 analist verisi) bağlam olarak Anthropic'in Claude modeline gönderip
@@ -106,4 +122,5 @@ Asılı Adam, Sabah/Akşam Yıldızı, Kayan Yıldız, Üç Beyaz Asker/Kara Kar
 - `app.py` — Streamlit arayüzü (3 sekme)
 - `indicators.py` — veri çekme, gösterge/seviye hesaplama, analist verisi
 - `ai_advisor.py` — Claude API entegrasyonu (bağlam oluşturma + sorgu)
+- `external_sources.py` — Finnhub (ikinci kaynak) + hızlı erişim linkleri
 - `requirements.txt` — bağımlılıklar
